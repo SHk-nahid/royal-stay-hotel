@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rooms | Royal Stay</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .rooms-page {
+            padding: 130px 7% 80px;
+        }
+
+        .rooms-header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .rooms-header h1 {
+            font-family: Georgia, serif;
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .rooms-header p {
+            color: #777;
+        }
+
+        .room-layout {
+            display: grid;
+            grid-template-columns: 230px 1fr;
+            gap: 35px;
+        }
+
+        .filters {
+            background: white;
+            padding: 25px;
+            height: fit-content;
+            border: 1px solid #eee;
+        }
+
+        .filters h3 {
+            font-family: Georgia, serif;
+            margin-bottom: 25px;
+        }
+
+        .filter-group {
+            margin-bottom: 25px;
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 12px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .filter-group input {
+            margin-right: 8px;
+        }
+
+        .clear-filter {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #29241f;
+            background: white;
+            cursor: pointer;
+        }
+
+        .clear-filter:hover {
+            background: #29241f;
+            color: white;
+        }
+
+        .rooms-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .room-image {
+            background-size: cover;
+            background-position: center;
+        }
+
+        .room-one {
+            background:
+                linear-gradient(135deg, #7d6a55, #cbb28a);
+        }
+
+        .room-two {
+            background:
+                linear-gradient(135deg, #494039, #a9957a);
+        }
+
+        .room-three {
+            background:
+                linear-gradient(135deg, #777064, #c0b59c);
+        }
+
+        .room-four {
+            background:
+                linear-gradient(135deg, #5d554c, #998873);
+        }
+
+        .book-btn {
+            display: inline-block;
+            background: #29241f;
+            color: white;
+            padding: 10px 17px;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .book-btn:hover {
+            background: #c8a96b;
+            color: #222;
+        }
+
+        .room-price {
+            color: #9b7535;
+        }
+
+        .no-results {
+            display: none;
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 50px;
+            background: white;
+        }
+
+        @media(max-width: 800px) {
+            .room-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .rooms-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar" style="background:#29241f; position:relative;">
+
+    <div class="logo">ROYAL<span>STAY</span></div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="rooms.html">Rooms</a>
+        <a href="bookings.html">My Bookings</a>
+        <a href="login.html">Login</a>
+        <a href="register.html" class="nav-register">Register</a>
+    </nav>
+
+</header>
+
+
+<main class="rooms-page">
+
+    <div class="rooms-header">
+
+        <p class="section-label">FIND YOUR PERFECT ROOM</p>
+
+        <h1>Rooms & Suites</h1>
+
+        <p>
+            Choose from our collection of comfortable and luxurious rooms.
+        </p>
+
+    </div>
+
+
+    <div class="room-layout">
+
+
+        <!-- FILTERS -->
+
+        <aside class="filters">
+
+            <h3>Filter Rooms</h3>
+
+            <div class="filter-group">
+
+                <strong>Room Type</strong>
+
+                <br><br>
+
+                <label>
+                    <input type="checkbox" class="type-filter" value="deluxe">
+                    Deluxe
+                </label>
+
+                <label>
+                    <input type="checkbox" class="type-filter" value="suite">
+                    Suite
+                </label>
+
+                <label>
+                    <input type="checkbox" class="type-filter" value="family">
+                    Family
+                </label>
+
+            </div>
+
+
+            <div class="filter-group">
+
+                <strong>Guests</strong>
+
+                <br><br>
+
+                <label>
+                    <input type="radio" name="guest" value="2">
+                    2 Guests
+                </label>
+
+                <label>
+                    <input type="radio" name="guest" value="4">
+                    4 Guests
+                </label>
+
+            </div>
+
+
+            <button class="clear-filter" id="clearFilters">
+                Clear Filters
+            </button>
+
+        </aside>
+
+
+        <!-- ROOMS -->
+
+        <section class="rooms-container" id="roomsContainer">
+
+
+            <div class="room-card" data-type="deluxe" data-guests="2">
+
+                <div class="room-image room-one">
+                    <span>POPULAR</span>
+                </div>
+
+                <div class="room-info">
+
+                    <h3>Deluxe King Room</h3>
+
+                    <p>
+                        King Bed • 2 Guests • City View
+                    </p>
+
+                    <div class="room-bottom">
+
+                        <strong class="room-price">
+                            ₹4,999 <small>/ night</small>
+                        </strong>
+
+                        <a href="room-details.html" class="book-btn">
+                            View Details
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="room-card" data-type="suite" data-guests="2">
+
+                <div class="room-image room-two">
+                    <span>PREMIUM</span>
+                </div>
+
+                <div class="room-info">
+
+                    <h3>Royal Suite</h3>
+
+                    <p>
+                        King Bed • 2 Guests • Garden View
+                    </p>
+
+                    <div class="room-bottom">
+
+                        <strong class="room-price">
+                            ₹7,999 <small>/ night</small>
+                        </strong>
+
+                        <a href="booking.html" class="book-btn">
+                            Book Now
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="room-card" data-type="family" data-guests="4">
+
+                <div class="room-image room-three">
+                    <span>FAMILY</span>
+                </div>
+
+                <div class="room-info">
+
+                    <h3>Family Room</h3>
+
+                    <p>
+                        2 Beds • 4 Guests • Pool View
+                    </p>
+
+                    <div class="room-bottom">
+
+                        <strong class="room-price">
+                            ₹6,499 <small>/ night</small>
+                        </strong>
+
+                        <a href="booking.html" class="book-btn">
+                            Book Now
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="room-card" data-type="deluxe" data-guests="2">
+
+                <div class="room-image room-four">
+                    <span>NEW</span>
+                </div>
+
+                <div class="room-info">
+
+                    <h3>Executive Deluxe</h3>
+
+                    <p>
+                        King Bed • 2 Guests • Balcony View
+                    </p>
+
+                    <div class="room-bottom">
+
+                        <strong class="room-price">
+                            ₹5,999 <small>/ night</small>
+                        </strong>
+
+                        <a href="booking.html" class="book-btn">
+                            Book Now
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="no-results" id="noResults">
+
+                <h3>No rooms found</h3>
+
+                <p>Try changing your filters.</p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<footer>
+
+    <div class="footer-logo">ROYAL<span>STAY</span></div>
+
+    <p>Luxury stays. Memorable experiences.</p>
+
+    <hr>
+
+    <p class="copyright">
+        © 2026 Royal Stay Hotel. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<script>
+
+const typeFilters =
+    document.querySelectorAll(".type-filter");
+
+const guestFilters =
+    document.querySelectorAll("input[name='guest']");
+
+const rooms =
+    document.querySelectorAll(".room-card");
+
+const noResults =
+    document.getElementById("noResults");
+
+function filterRooms() {
+
+    const selectedTypes =
+        [...typeFilters]
+        .filter(input => input.checked)
+        .map(input => input.value);
+
+    const selectedGuest =
+        [...guestFilters]
+        .find(input => input.checked)?.value;
+
+    let visibleRooms = 0;
+
+    rooms.forEach(room => {
+
+        const type = room.dataset.type;
+        const guests = room.dataset.guests;
+
+        const typeMatch =
+            selectedTypes.length === 0 ||
+            selectedTypes.includes(type);
+
+        const guestMatch =
+            !selectedGuest ||
+            guests === selectedGuest;
+
+        if (typeMatch && guestMatch) {
+
+            room.style.display = "block";
+            visibleRooms++;
+
+        } else {
+
+            room.style.display = "none";
+
+        }
+
+    });
+
+    noResults.style.display =
+        visibleRooms === 0 ? "block" : "none";
+}
+
+
+typeFilters.forEach(filter => {
+    filter.addEventListener("change", filterRooms);
+});
+
+guestFilters.forEach(filter => {
+    filter.addEventListener("change", filterRooms);
+});
+
+
+document
+    .getElementById("clearFilters")
+    .addEventListener("click", () => {
+
+        typeFilters.forEach(
+            filter => filter.checked = false
+        );
+
+        guestFilters.forEach(
+            filter => filter.checked = false
+        );
+
+        filterRooms();
+    });
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Stay | Luxury Hotel</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">ROYAL<span>STAY</span></div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="rooms.html">Rooms</a>
+        <a href="#about">About</a>
+        <a href="#reviews">Reviews</a>
+        <a href="login.html">Login</a>
+        <a href="register.html" class="nav-register">Register</a>
+    </nav>
+
+    <button class="menu-btn">☰</button>
+</header>
+
+
+<section class="hero">
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+
+        <p class="small-title">WELCOME TO ROYAL STAY</p>
+
+        <h1>Where Luxury<br>Meets Comfort.</h1>
+
+        <p class="hero-text">
+            Experience unforgettable stays, elegant rooms,
+            exceptional service and comfort like never before.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="rooms.html" class="primary-btn">Explore Rooms →</a>
+            <a href="#about" class="secondary-btn">Discover More</a>
+        </div>
+
+    </div>
+
+    <div class="scroll-text">SCROLL TO EXPLORE ↓</div>
+
+</section>
+
+
+<!-- SEARCH -->
+
+<section class="booking-search">
+
+    <div class="search-title">
+        <span>✦</span>
+        <h2>Find Your Perfect Stay</h2>
+        <p>Search available rooms</p>
+    </div>
+
+    <div class="search-form">
+
+        <div class="input-group">
+            <label>CHECK-IN</label>
+            <input type="date" id="checkin">
+        </div>
+
+        <div class="input-group">
+            <label>CHECK-OUT</label>
+            <input type="date" id="checkout">
+        </div>
+
+        <div class="input-group">
+            <label>GUESTS</label>
+
+            <select id="guests">
+                <option>1 Guest</option>
+                <option>2 Guests</option>
+                <option>3 Guests</option>
+                <option>4 Guests</option>
+            </select>
+        </div>
+
+        <button class="search-btn" id="searchBtn">
+            SEARCH ROOMS
+        </button>
+
+    </div>
+
+    <p id="searchMessage" class="search-message"></p>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section class="features" id="about">
+
+    <p class="section-label">THE ROYAL STAY EXPERIENCE</p>
+
+    <h2>Everything You Need<br>For A Perfect Stay</h2>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">♛</div>
+            <h3>Luxury Rooms</h3>
+            <p>
+                Beautifully designed rooms with premium
+                furniture and modern amenities.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">♨</div>
+            <h3>Premium Services</h3>
+            <p>
+                Enjoy room service, restaurant facilities
+                and personalized guest support.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">✦</div>
+            <h3>Best Experience</h3>
+            <p>
+                Every detail is designed to make your
+                stay comfortable and memorable.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STATS -->
+
+<section class="stats">
+
+    <div>
+        <strong>25+</strong>
+        <span>Luxury Rooms</span>
+    </div>
+
+    <div>
+        <strong>4.9</strong>
+        <span>Guest Rating</span>
+    </div>
+
+    <div>
+        <strong>10K+</strong>
+        <span>Happy Guests</span>
+    </div>
+
+    <div>
+        <strong>24/7</strong>
+        <span>Guest Support</span>
+    </div>
+
+</section>
+
+
+<!-- ROOMS PREVIEW -->
+
+<section class="rooms-preview">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-label">STAY IN STYLE</p>
+            <h2>Our Popular Rooms</h2>
+        </div>
+
+        <a href="rooms.html" class="view-all">View All Rooms →</a>
+    </div>
+
+
+    <div class="room-grid">
+
+        <div class="room-card">
+
+            <div class="room-image deluxe">
+                <span>POPULAR</span>
+            </div>
+
+            <div class="room-info">
+                <h3>Deluxe King Room</h3>
+                <p>King Bed • 2 Guests • City View</p>
+
+                <div class="room-bottom">
+                    <strong>₹4,999 <small>/ night</small></strong>
+                    <a href="room-details.html">View Room →</a>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="room-card">
+
+            <div class="room-image suite">
+                <span>PREMIUM</span>
+            </div>
+
+            <div class="room-info">
+                <h3>Royal Suite</h3>
+                <p>King Bed • 3 Guests • Garden View</p>
+
+                <div class="room-bottom">
+                    <strong>₹7,999 <small>/ night</small></strong>
+                    <a href="room-details.html">View Room →</a>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="room-card">
+
+            <div class="room-image family">
+                <span>FAMILY</span>
+            </div>
+
+            <div class="room-info">
+                <h3>Family Room</h3>
+                <p>2 Beds • 4 Guests • Pool View</p>
+
+                <div class="room-bottom">
+                    <strong>₹6,499 <small>/ night</small></strong>
+                    <a href="room-details.html">View Room →</a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- REVIEWS -->
+
+<section class="reviews" id="reviews">
+
+    <p class="section-label">GUEST EXPERIENCES</p>
+
+    <h2>What Our Guests Say</h2>
+
+    <div class="review-box">
+
+        <div class="stars">★★★★★</div>
+
+        <p id="reviewText">
+            “An absolutely wonderful stay. The rooms were beautiful,
+            the staff was extremely helpful and everything felt premium.”
+        </p>
+
+        <strong id="reviewName">— Ananya Sharma</strong>
+
+        <div class="review-buttons">
+            <button id="prevReview">←</button>
+            <button id="nextReview">→</button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <div class="footer-logo">ROYAL<span>STAY</span></div>
+
+    <p>Luxury stays. Memorable experiences.</p>
+
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="rooms.html">Rooms</a>
+        <a href="bookings.html">My Bookings</a>
+        <a href="profile.html">Profile</a>
+    </div>
+
+    <hr>
+
+    <p class="copyright">
+        © 2026 Royal Stay Hotel. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

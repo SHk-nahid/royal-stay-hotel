@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Bookings | Royal Stay</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header class="navbar inner-nav">
+
+    <a href="index.html" class="logo">
+        ROYAL<span>STAY</span>
+    </a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="rooms.html">Rooms</a>
+        <a href="bookings.html">My Bookings</a>
+        <a href="profile.html">Profile</a>
+    </nav>
+
+</header>
+
+
+<main class="page">
+
+    <div class="page-heading left">
+
+        <p class="eyebrow">
+            MY ACCOUNT
+        </p>
+
+        <h1>
+            My Bookings
+        </h1>
+
+    </div>
+
+
+    <!-- TABS -->
+
+    <div class="tabs">
+
+        <button
+            class="active"
+            id="upcomingTab"
+            onclick="showBookings('Confirmed')">
+            Upcoming
+        </button>
+
+        <button
+            id="completedTab"
+            onclick="showBookings('Completed')">
+            Completed
+        </button>
+
+        <button
+            id="cancelledTab"
+            onclick="showBookings('Cancelled')">
+            Cancelled
+        </button>
+
+    </div>
+
+
+    <!-- BOOKINGS -->
+
+    <div id="bookingsContainer">
+
+        <p id="loadingMessage">
+            Loading your bookings...
+        </p>
+
+    </div>
+
+
+    <p
+        id="bookingMessage"
+        class="message">
+    </p>
+
+
+</main>
+
+
+<footer>
+
+    <div class="logo">
+        ROYAL<span>STAY</span>
+    </div>
+
+    <p>
+        Luxury stays. Memorable experiences.
+    </p>
+
+</footer>
+
+
+<script>
+
+    // --------------------------------------------------
+    // CURRENT USER
+    // --------------------------------------------------
+
+    // Login will later save the real user ID here.
+    // For now, we use user ID 1 for testing.
+
+    const userId =
+        localStorage.getItem("userId") || 1;
+
+
+    let allBookings = [];
+
+
+    // --------------------------------------------------
+    // LOAD BOOKINGS
+    // --------------------------------------------------
+
+    async function loadBookings() {
+
+        const container =
+            document.getElementById("bookingsContainer");
+
+        try {
+
+            const response = await fetch(
+                `/api/bookings/${userId}`
+            );
+
+
+            const data =
+                await response.json();
+
+
+            if (!data.success) {
+
+                container.innerHTML =
+                    `<p>${data.message}</p>`;
+
+                return;
+            }
+
+
+            allBookings =
+                data.bookings;
+
+
+            showBookings("Confirmed");
+
+
+        } catch (error) {
+
+            console.error(error);
+
+            container.innerHTML = `
+                <p>
+                    Unable to connect to the server.
+                </p>
+            `;
+        }
+    }
+
+
+    // --------------------------------------------------
+    // SHOW BOOKINGS BY STATUS
+    // --------------------------------------------------
+
+    function showBookings(status) {
+
+        const container =
+            document.getElementById("bookingsContainer");
+
+
+        const filteredBookings =
+            allBookings.filter(
+                booking => booking.status === status
+            );
+
+
+        // Update tabs
+
+        document
+            .getElementById("upcomingTab")
+            .classList.remove("active");
+
+        document
+            .getElementById("completedTab")
+            .classList.remove("active");
+
+        document
+            .getElementById("cancelledTab")
+            .classList.remove("active");
+
+
+        if (status === "Confirmed") {
+
+            document
+                .getElementById("upcomingTab")
+                .classList.add("active");
+
+        }
+
+        else if (status === "Completed") {
+
+            document
+                .getElementById("completedTab")
+                .classList.add("active");
+
+        }
+
+        else if (status === "Cancelled") {
+
+            document
+                .getElementById("cancelledTab")
+                .classList.add("active");
+
+        }
+
+
+        // No bookings
+
+        if (filteredBookings.length === 0) {
+
+            container.innerHTML = `
+                <div class="booking-item">
+
+                    <div class="booking-info">
+
+                        <h2>
+                            No ${status.toLowerCase()} bookings
+                        </h2>
+
+                        <p>
+                            Your reservations will appear here.
+                        </p>
+
+                    </div>
+
+                </div>
+            `;
+
+            return;
+        }
+
+
+        // Display bookings
+
+        container.innerHTML =
+            filteredBookings.map(
+                booking => createBookingCard(booking)
+            ).join("");
+    }
+
+
+    // --------------------------------------------------
+    // CREATE BOOKING CARD
+    // --------------------------------------------------
+
+    function createBookingCard(booking) {
+
+        let imageClass = "room1";
+
+
+        if (booking.room_type === "Executive Suite") {
+            imageClass = "room2";
+        }
+
+        else if (booking.room_type === "Royal Suite") {
+            imageClass = "room3";
+        }
+
+        else if (booking.room_type === "Family Room") {
+            imageClass = "room4";
+        }
+
+
+        const cancelButton =
+            booking.status === "Confirmed"
+                ? `
+                    <button
+                        class="cancel-btn"
+                        onclick="cancelBooking(${booking.id})">
+                        Cancel Reservation
+                    </button>
+                  `
+                : "";
+
+
+        return `
+
+            <div class="booking-item">
+
+                <div
+                    class="booking-image ${imageClass}">
+                </div>
+
+
+                <div class="booking-info">
+
+                    <span class="status">
+                        ${booking.status.toUpperCase()}
+                    </span>
+
+
+                    <h2>
+                        ${booking.room_type}
+                    </h2>
+
+
+                    <p>
+                        Booking ID:
+                        <b>RS-${booking.id}</b>
+                    </p>
+
+
+                    <p>
+                        Check-in:
+                        ${formatDate(booking.check_in)}
+                    </p>
+
+
+                    <p>
+                        Check-out:
+                        ${formatDate(booking.check_out)}
+                    </p>
+
+
+                    <p>
+                        Guests:
+                        ${booking.guests}
+                    </p>
+
+
+                    <strong>
+                        ₹${Number(
+                            booking.total_amount
+                        ).toLocaleString("en-IN")}
+                    </strong>
+
+                </div>
+
+
+                ${cancelButton}
+
+            </div>
+        `;
+    }
+
+
+    // --------------------------------------------------
+    // CANCEL BOOKING
+    // --------------------------------------------------
+
+    async function cancelBooking(bookingId) {
+
+        const confirmCancel =
+            confirm(
+                "Are you sure you want to cancel this reservation?"
+            );
+
+
+        if (!confirmCancel) {
+            return;
+        }
+
+
+        try {
+
+            const response = await fetch(
+                `/api/bookings/${bookingId}/cancel`,
+                {
+                    method: "PUT"
+                }
+            );
+
+
+            const data =
+                await response.json();
+
+
+            if (data.success) {
+
+                document
+                    .getElementById("bookingMessage")
+                    .textContent =
+                    "✓ Reservation cancelled successfully.";
+
+
+                document
+                    .getElementById("bookingMessage")
+                    .style.color =
+                    "#3e7c4b";
+
+
+                // Reload bookings from database
+
+                await loadBookings();
+
+            }
+
+            else {
+
+                document
+                    .getElementById("bookingMessage")
+                    .textContent =
+                    "✕ " + data.message;
+
+            }
+
+
+        } catch (error) {
+
+            console.error(error);
+
+            document
+                .getElementById("bookingMessage")
+                .textContent =
+                "✕ Unable to connect to server.";
+        }
+    }
+
+
+    // --------------------------------------------------
+    // FORMAT DATE
+    // --------------------------------------------------
+
+    function formatDate(dateString) {
+
+        const date =
+            new Date(dateString);
+
+
+        return date.toLocaleDateString(
+            "en-IN",
+            {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            }
+        );
+    }
+
+
+    // --------------------------------------------------
+    // LOAD PAGE
+    // --------------------------------------------------
+
+    loadBookings();
+
+</script>
+
+</body>
+</html>

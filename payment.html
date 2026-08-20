@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment | Royal Stay</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header class="navbar inner-nav">
+    <a href="index.html" class="logo">ROYAL<span>STAY</span></a>
+</header>
+
+<main class="page">
+
+<div class="payment-card">
+
+    <p class="eyebrow">SECURE CHECKOUT</p>
+
+    <h1>Complete Payment</h1>
+
+    <div class="payment-total">
+        Total Amount
+        <strong>₹5,899</strong>
+    </div>
+
+    <form id="paymentForm">
+
+        <label>Cardholder Name</label>
+        <input type="text" placeholder="Name on card" required>
+
+        <label>Card Number</label>
+        <input type="text" maxlength="16" placeholder="1234 5678 9012 3456" required>
+
+        <div class="two-col">
+
+            <div>
+                <label>Expiry</label>
+                <input type="text" placeholder="MM/YY" required>
+            </div>
+
+            <div>
+                <label>CVV</label>
+                <input type="password" maxlength="3" placeholder="•••" required>
+            </div>
+
+        </div>
+
+        <button class="btn gold full">
+            Pay ₹5,899
+        </button>
+
+    </form>
+
+    <p id="paymentMessage" class="message"></p>
+
+</div>
+
+</main>
+
+<script>
+document.getElementById("paymentForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    document.getElementById("paymentMessage").textContent =
+        "Processing secure payment...";
+
+    setTimeout(() => {
+        window.location.href = "confirmation.html";
+    }, 1200);
+});
+</script>
+
+</body>
+</html>

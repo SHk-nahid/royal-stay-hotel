@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | Royal Stay</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header class="navbar inner-nav">
+
+    <a href="index.html" class="logo">
+        ROYAL<span>STAY</span>
+    </a>
+
+    <nav>
+        <a href="admin.html">Dashboard</a>
+        <a href="rooms.html">Rooms</a>
+        <a href="index.html">Logout</a>
+    </nav>
+
+</header>
+
+<main class="page">
+
+    <div class="page-heading left">
+
+        <p class="eyebrow">ADMINISTRATION</p>
+
+        <h1>Hotel Dashboard</h1>
+
+        <p>Manage rooms, bookings and guest services.</p>
+
+    </div>
+
+
+    <div class="admin-stats">
+
+        <div>
+            <span>Total Rooms</span>
+            <strong>25</strong>
+        </div>
+
+        <div>
+            <span>Available</span>
+            <strong>18</strong>
+        </div>
+
+        <div>
+            <span>Bookings</span>
+            <strong>142</strong>
+        </div>
+
+        <div>
+            <span>Revenue</span>
+            <strong>₹8.4L</strong>
+        </div>
+
+    </div>
+
+
+    <div class="admin-table">
+
+        <div class="table-heading">
+
+            <h2>Room Management</h2>
+
+            <button class="btn gold" id="addRoom">
+                + Add Room
+            </button>
+
+        </div>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Room</th>
+                    <th>Type</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="roomTable">
+
+                <tr>
+                    <td>101</td>
+                    <td>Deluxe</td>
+                    <td>₹4,999</td>
+                    <td><span class="status">Available</span></td>
+                    <td><button>Edit</button></td>
+                </tr>
+
+                <tr>
+                    <td>202</td>
+                    <td>Suite</td>
+                    <td>₹7,999</td>
+                    <td><span class="status">Available</span></td>
+                    <td><button>Edit</button></td>
+                </tr>
+
+                <tr>
+                    <td>305</td>
+                    <td>Family</td>
+                    <td>₹6,499</td>
+                    <td><span class="status occupied">Occupied</span></td>
+                    <td><button>Edit</button></td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</main>
+
+<script>
+document.getElementById("addRoom").addEventListener("click", function() {
+
+    const table = document.getElementById("roomTable");
+
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+        <td>406</td>
+        <td>Deluxe</td>
+        <td>₹5,499</td>
+        <td><span class="status">Available</span></td>
+        <td><button>Edit</button></td>
+    `;
+
+    table.appendChild(row);
+
+    alert("New room added successfully.");
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Room | Royal Stay</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+
+<body>
+
+<header class="navbar inner-nav">
+
+    <a href="index.html" class="logo">
+        ROYAL<span>STAY</span>
+    </a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="rooms.html">Rooms</a>
+        <a href="bookings.html">My Bookings</a>
+    </nav>
+
+</header>
+
+
+<main class="page">
+
+    <div class="form-layout">
+
+
+        <!-- =========================
+             BOOKING FORM
+        ========================== -->
+
+        <section class="form-card">
+
+            <p class="eyebrow">
+                RESERVATION
+            </p>
+
+            <h1>
+                Book Your Room
+            </h1>
+
+
+            <form id="bookingForm">
+
+
+                <label for="guestName">
+                    Guest Name
+                </label>
+
+                <input
+                    type="text"
+                    id="guestName"
+                    placeholder="Full name"
+                    required
+                >
+
+
+                <label for="bookingCheckin">
+                    Check-in
+                </label>
+
+                <input
+                    type="date"
+                    id="bookingCheckin"
+                    required
+                >
+
+
+                <label for="bookingCheckout">
+                    Check-out
+                </label>
+
+                <input
+                    type="date"
+                    id="bookingCheckout"
+                    required
+                >
+
+
+                <label for="guestCount">
+                    Guests
+                </label>
+
+                <select
+                    id="guestCount"
+                    required
+                >
+
+                    <option value="1">
+                        1 Guest
+                    </option>
+
+                    <option value="2">
+                        2 Guests
+                    </option>
+
+                    <option value="3">
+                        3 Guests
+                    </option>
+
+                    <option value="4">
+                        4 Guests
+                    </option>
+
+                </select>
+
+
+                <button
+                    type="submit"
+                    class="btn gold full"
+                    id="bookingButton"
+                >
+                    Continue to Payment →
+                </button>
+
+
+            </form>
+
+
+            <p
+                id="bookingMessage"
+                class="message">
+            </p>
+
+
+        </section>
+
+
+
+        <!-- =========================
+             ROOM SUMMARY
+        ========================== -->
+
+        <aside class="summary-card">
+
+            <p class="eyebrow">
+                YOUR ROOM
+            </p>
+
+
+            <h2>
+                Deluxe King Room
+            </h2>
+
+
+            <p>
+                King Bed • 2 Guests • City View
+            </p>
+
+
+            <hr>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Room
+                </span>
+
+                <b>
+                    ₹4,999
+                </b>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Taxes
+                </span>
+
+                <b>
+                    ₹900
+                </b>
+
+            </div>
+
+
+            <div class="summary-row total">
+
+                <span>
+                    Total
+                </span>
+
+                <b>
+                    ₹5,899
+                </b>
+
+            </div>
+
+
+        </aside>
+
+    </div>
+
+</main>
+
+
+
+<script>
+
+    // ==================================================
+    // ROOM INFORMATION
+    // ==================================================
+
+    const roomId = 1;
+
+    const userId =
+        localStorage.getItem("userId") || 1;
+
+
+    const roomPrice = 4999;
+
+    const taxAmount = 900;
+
+    const totalAmount =
+        roomPrice + taxAmount;
+
+
+
+    // ==================================================
+    // SET MINIMUM CHECK-IN DATE
+    // ==================================================
+
+    const today =
+        new Date().toISOString().split("T")[0];
+
+
+    document
+        .getElementById("bookingCheckin")
+        .min = today;
+
+
+    document
+        .getElementById("bookingCheckout")
+        .min = today;
+
+
+
+    // ==================================================
+    // UPDATE CHECKOUT MINIMUM DATE
+    // ==================================================
+
+    document
+        .getElementById("bookingCheckin")
+        .addEventListener(
+            "change",
+            function () {
+
+                document
+                    .getElementById("bookingCheckout")
+                    .min = this.value;
+
+            }
+        );
+
+
+
+    // ==================================================
+    // BOOKING FORM
+    // ==================================================
+
+    document
+        .getElementById("bookingForm")
+        .addEventListener(
+            "submit",
+            async function (e) {
+
+                e.preventDefault();
+
+
+                const guestName =
+                    document
+                        .getElementById("guestName")
+                        .value
+                        .trim();
+
+
+                const checkin =
+                    document
+                        .getElementById("bookingCheckin")
+                        .value;
+
+
+                const checkout =
+                    document
+                        .getElementById("bookingCheckout")
+                        .value;
+
+
+                const guests =
+                    Number(
+                        document
+                            .getElementById("guestCount")
+                            .value
+                    );
+
+
+                const message =
+                    document
+                        .getElementById("bookingMessage");
+
+
+                const button =
+                    document
+                        .getElementById("bookingButton");
+
+
+
+                // ==================================================
+                // VALIDATION
+                // ==================================================
+
+                if (!guestName) {
+
+                    message.textContent =
+                        "Please enter your name.";
+
+                    return;
+                }
+
+
+                if (!checkin || !checkout) {
+
+                    message.textContent =
+                        "Please select check-in and check-out dates.";
+
+                    return;
+                }
+
+
+                if (checkout <= checkin) {
+
+                    message.textContent =
+                        "Check-out must be after check-in.";
+
+                    return;
+                }
+
+
+
+                // ==================================================
+                // BUTTON LOADING
+                // ==================================================
+
+                button.disabled = true;
+
+                button.textContent =
+                    "Creating Reservation...";
+
+                message.textContent = "";
+
+
+
+                try {
+
+
+                    // ==================================================
+                    // SEND BOOKING TO BACKEND
+                    // ==================================================
+
+                    const response =
+                        await fetch(
+                            "/api/bookings",
+                            {
+                                method: "POST",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+
+                                body: JSON.stringify({
+
+                                    userId:
+                                        Number(userId),
+
+                                    roomId:
+                                        roomId,
+
+                                    checkIn:
+                                        checkin,
+
+                                    checkOut:
+                                        checkout,
+
+                                    guests:
+                                        guests,
+
+                                    totalAmount:
+                                        totalAmount
+
+                                })
+                            }
+                        );
+
+
+
+                    const data =
+                        await response.json();
+
+
+
+                    // ==================================================
+                    // SUCCESS
+                    // ==================================================
+
+                    if (data.success) {
+
+
+                        // Save booking ID
+                        // for payment/confirmation pages
+
+                        localStorage.setItem(
+                            "bookingId",
+                            data.bookingId
+                        );
+
+
+                        localStorage.setItem(
+                            "bookingGuestName",
+                            guestName
+                        );
+
+
+                        localStorage.setItem(
+                            "bookingCheckin",
+                            checkin
+                        );
+
+
+                        localStorage.setItem(
+                            "bookingCheckout",
+                            checkout
+                        );
+
+
+                        localStorage.setItem(
+                            "bookingGuests",
+                            guests
+                        );
+
+
+                        localStorage.setItem(
+                            "bookingTotal",
+                            totalAmount
+                        );
+
+
+                        message.textContent =
+                            "✓ Reservation created successfully!";
+
+
+                        message.style.color =
+                            "#3e7c4b";
+
+
+                        button.textContent =
+                            "Proceeding to Payment...";
+
+
+                        // Go to payment
+
+                        setTimeout(
+                            function () {
+
+                                window.location.href =
+                                    "payment.html";
+
+                            },
+                            800
+                        );
+
+
+                    }
+
+
+                    // ==================================================
+                    // ERROR
+                    // ==================================================
+
+                    else {
+
+                        message.textContent =
+                            "✕ " + data.message;
+
+                        message.style.color =
+                            "#a34a4a";
+
+                        button.disabled = false;
+
+                        button.textContent =
+                            "Continue to Payment →";
+
+                    }
+
+
+                }
+
+
+                // ==================================================
+                // SERVER ERROR
+                // ==================================================
+
+                catch (error) {
+
+                    console.error(
+                        "Booking error:",
+                        error
+                    );
+
+
+                    message.textContent =
+                        "✕ Unable to connect to the server.";
+
+                    message.style.color =
+                        "#a34a4a";
+
+
+                    button.disabled = false;
+
+                    button.textContent =
+                        "Continue to Payment →";
+
+                }
+
+            }
+        );
+
+</script>
+
+</body>
+
+</html>
